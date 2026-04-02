@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SADIA | THE ETERNAL UNIVERSE PROJECT</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Space+Grotesk:wght@300;400;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-pink: #ff007b;
+            --deep-space: #020205;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border-glow: rgba(0, 242, 255, 0.3);
+        }
+
+        /* --- FOUNDATION --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body, html {
+            width: 100%;
+            height: 100%;
+            background: var(--deep-space);
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* --- THE ENGINE: CANVAS LAYERS --- */
+        #main-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+            filter: blur(0.5px);
+        }
+
+        /* --- THE HUD: SCI-FI INTERFACE --- */
+        .hud-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 100;
+            pointer-events: none;
+            border: 20px solid transparent;
+            background: 
+                linear-gradient(to right, var(--neon-blue) 2px, transparent 2px) 0 0,
+                linear-gradient(to bottom, var(--neon-blue) 2px, transparent 2px) 0 0,
+                linear-gradient(to left, var(--neon-blue) 2px, transparent 2px) 100% 100%,
+                linear-gradient(to top, var(--neon-blue) 2px, transparent 2px) 100% 100%;
+            background-repeat: no-repeat;
+            background-size: 40px 40px;
+            opacity: 0.2;
+        }
+
+        /* --- ACT 1: THE SINGULARITY --- */
+        #act-1 {
+            position: absolute;
+            width: 100%; height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+            transition: 2s cubic-bezier(0.7, 0, 0.3, 1);
+        }
+
+        .core-container { text-align: center; }
+
+        #singularity {
+            width: 150px; height: 150px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 60px #fff, 0 0 120px var(--neon-blue), 0 0 200px var(--neon-blue);
+            cursor: pointer;
+            pointer-events: all;
+            animation: core-pulse 4s infinite ease-in-out;
+        }
+
+        @keyframes core-pulse {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.1); filter: brightness(1.5); }
+        }
+
+        /* --- ACT 2: THE ENCRYPTION TERMINAL --- */
+        #act-2 {
+            position: absolute;
+            width: 100%; height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 60;
+        }
+
+        .terminal-window {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glow);
+            padding: 50px;
+            width: 90%;
+            max-width: 650px;
+            text-align: center;
+            transform: rotateX(10deg);
+            box-shadow: 0 50px 100px rgba(0,0,0,0.5);
+            pointer-events: all;
+        }
+
+        .system-header {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+            font-size: 0.7rem;
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+        }
+
+        .timer-display {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            margin: 30px 0;
+            color: #fff;
+            text-shadow: 0 0 20px var(--neon-blue);
+        }
+
+        .pass-input {
+            width: 100%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 15px;
+            color: white;
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 10px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .pass-input:focus { border-color: var(--neon-blue); background: rgba(0, 242, 255, 0.1); }
+
+        /* --- ACT 3: THE TESSERACT (FINAL REVEAL) --- */
+        #act-3 {
+            position: absolute;
+            width: 100%; height: 100%;
+            display: none;
+            padding: 50px;
+            z-index: 70;
+            background: radial-gradient(circle at center, transparent, #000);
+        }
+
+        #scroll-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 2rem;
+            line-height: 1.7;
+            font-weight: 300;
+            text-align: center;
+        }
+
+        .highlight { color: var(--neon-blue); font-weight: 700; text-shadow: 0 0 10px var(--neon-blue); }
+
+        /* --- UTILITIES --- */
+        .scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 200;
+            background: linear-gradient(0deg, rgba(0, 242, 255, 0.1), transparent);
+            position: absolute;
+            top: -100px;
+            animation: scan 8s infinite linear;
+        }
+
+        @keyframes scan { 0% { top: -100px; } 100% { top: 100%; } }
+
+    </style>
+</head>
+<body>
+
+    <div class="hud-overlay"></div>
+    <div class="scanline"></div>
+    <canvas id="main-canvas"></canvas>
+
+    <div id="act-1">
+        <div class="core-container">
+            <div id="singularity" onclick="transitionToTerminal()"></div>
+            <h2 style="font-family: 'Syncopate', sans-serif; margin-top: 50px; letter-spacing: 15px; font-size: 0.8rem; opacity: 0.5;">INITIATE SINGULARITY</h2>
+        </div>
+    </div>
+
+    <div id="act-2">
+        <div class="terminal-window">
+            <div class="system-header">SADIA_OS // ENCRYPTED_FILESYSTEM</div>
+            <p style="opacity: 0.6; font-size: 0.8rem;">CHRONOLOGICAL DISPLACEMENT SINCE SEPT 2025:</p>
+            <div class="timer-display" id="time-dilation">000:00:00:00</div>
+            <input type="text" id="key-input" class="pass-input" placeholder="ACCESS KEY" maxlength="15" autocomplete="off">
+            <p id="status-msg" style="margin-top: 20px; font-size: 0.7rem; color: var(--neon-pink); letter-spacing: 2px;"></p>
+        </div>
+    </div>
+
+    <div id="act-3">
+        <div id="scroll-content"></div>
+    </div>
+
+    <script>
+        /**
+         * -----------------------------------------------------------
+         * CONFIGURATION & CONSTANTS
+         * -----------------------------------------------------------
+         */
+        const CONFIG = {
+            targetName: "Sadia",
+            secretKey: "vaccine",
+            startDate: new Date("September 25, 2025 00:00:00").getTime(),
+            starCount: 1500,
+            warpSpeed: 0.2,
+            typingSpeed: 60
+        };
+
+        const canvas = document.getElementById('main-canvas');
+        const ctx = canvas.getContext('2d');
+        let w, h, stars = [];
+        let engineState = 'idle';
+
+        /**
+         * -----------------------------------------------------------
+         * PHYSICS ENGINE: MULTI-DIMENSIONAL PARTICLE SYSTEM
+         * -----------------------------------------------------------
+         */
+        class Star {
+            constructor() {
+                this.init();
+            }
+
+            init() {
+                this.x = (Math.random() - 0.5) * w * 2;
+                this.y = (Math.random() - 0.5) * h * 2;
+                this.z = Math.random() * w;
+                this.px = 0;
+                this.py = 0;
+                this.color = Math.random() > 0.9 ? '#ff007b' : '#00f2ff';
+            }
+
+            update(speedMultiplier) {
+                this.z -= (CONFIG.warpSpeed * speedMultiplier);
+                if (this.z < 1) {
+                    this.z = w;
+                    this.x = (Math.random() - 0.5) * w * 2;
+                    this.y = (Math.random() - 0.5) * h * 2;
+                }
+            }
+
+            draw() {
+                let sx = (this.x / this.z) * w / 2;
+                let sy = (this.y / this.z) * h / 2;
+                let r = (1 - this.z / w) * 3;
+
+                ctx.beginPath();
+                ctx.fillStyle = this.color;
+                ctx.arc(sx, sy, r, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (engineState === 'warping') {
+                    ctx.strokeStyle = this.color;
+                    ctx.lineWidth = r / 2;
+                    ctx.beginPath();
+                    ctx.moveTo(sx, sy);
+                    ctx.lineTo(this.px, this.py);
+                    ctx.stroke();
+                }
+
+                this.px = sx;
+                this.py = sy;
+            }
+        }
+
+        function resize() {
+            w = window.innerWidth;
+            h = window.innerHeight;
+            canvas.width = w;
+            canvas.height = h;
+            stars = [];
+            for (let i = 0; i < CONFIG.starCount; i++) stars.push(new Star());
+        }
+
+        function render() {
+            ctx.fillStyle = engineState === 'warping' ? 'rgba(0,0,0,0.2)' : '#020205';
+            ctx.fillRect(0, 0, w, h);
+            
+            ctx.save();
+            ctx.translate(w / 2, h / 2);
+            
+            let speed = engineState === 'warping' ? 100 : 2;
+            stars.forEach(s => {
+                s.update(speed);
+                s.draw();
+            });
+            
+            ctx.restore();
+            requestAnimationFrame(render);
+        }
+
+        /**
+         * -----------------------------------------------------------
+         * STATE MANAGEMENT: THE JOURNEY LOGIC
+         * -----------------------------------------------------------
+         */
+        function transitionToTerminal() {
+            gsap.to("#act-1", { opacity: 0, scale: 2, duration: 1.5, ease: "power4.in", onComplete: () => {
+                document.getElementById('act-1').style.display = 'none';
+                document.getElementById('act-2').style.display = 'flex';
+                gsap.from(".terminal-window", { y: 100, opacity: 0, rotationX: -45, duration: 2 });
+                startTimeTracking();
+            }});
+        }
+
+        function startTimeTracking() {
+            setInterval(() => {
+                const now = new Date().getTime();
+                const d = now - CONFIG.startDate;
+                const days = Math.floor(d / 86400000);
+                const hrs = Math.floor((d % 86400000) / 3600000);
+                const mins = Math.floor((d % 3600000) / 60000);
+                const secs = Math.floor((d % 60000) / 1000);
+                
+                document.getElementById('time-dilation').innerText = 
+                    `${String(days).padStart(3, '0')}:${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        document.getElementById('key-input').addEventListener('keypress', (e) => {
+            if(e.key === 'Enter') validateKey();
+        });
+
+        function validateKey() {
+            const input = document.getElementById('key-input').value.toLowerCase().trim();
+            const msg = document.getElementById('status-msg');
+
+            if(input === CONFIG.secretKey) {
+                engineState = 'warping';
+                gsap.to(".terminal-window", { opacity: 0, scale: 0.5, duration: 1 });
+                setTimeout(revealFinalAct, 1500);
+            } else {
+                msg.innerText = "ACCESS_DENIED: UNAUTHORIZED_ENTITY";
+                gsap.fromTo(".terminal-window", {x: -10}, {x: 10, repeat: 5, duration: 0.05});
+            }
+        }
+
+        /**
+         * -----------------------------------------------------------
+         * THE EVENT HORIZON: FINAL CINEMATIC
+         * -----------------------------------------------------------
+         */
+        function revealFinalAct() {
+            document.getElementById('act-2').style.display = 'none';
+            document.getElementById('act-3').style.display = 'flex';
+            
+            const message = `
+                SADIA... <br><br>
+                WE ARE CURRENTLY TRAVELING AT <span class="highlight">LIGHTSPEED</span> THROUGH A UNIVERSE 
+                THAT STARTED FOR ME IN <span class="highlight">SEPTEMBER 2025</span>. <br><br>
+                ACROSS EVERY LIGHTYEAR, EVERY COORDINATE, AND EVERY SECOND RECORDED ON THIS SCREEN... 
+                MY DESTINATION HAS ALWAYS BEEN <span class="highlight">YOU</span>. <br><br>
+                THIS ISN'T JUST CODE. IT'S A MONUMENT TO THE FACT THAT YOU ARE THE 
+                <span class="highlight">GRAVITY</span> THAT KEEPS MY WORLD TOGETHER. <br><br>
+                I LOVE YOU, FOREVER AND ALWAYS.
+            `;
+
+            let i = 0;
+            const target = document.getElementById('scroll-content');
+            
+            function typeWriter() {
+                if (i < message.length) {
+                    if (message.charAt(i) === '<') {
+                        let end = message.indexOf('>', i);
+                        target.innerHTML += message.substring(i, end + 1);
+                        i = end + 1;
+                    } else {
+                        target.innerHTML += message.charAt(i);
+                        i++;
+                    }
+                    setTimeout(typeWriter, CONFIG.typingSpeed);
+                    window.scrollTo(0, document.body.scrollHeight);
+                } else {
+                    engineState = 'idle'; // Slow down after message finishes
+                }
+            }
+            typeWriter();
+        }
+
+        // --- INITIALIZATION ---
+        window.addEventListener('resize', resize);
+        resize();
+        render();
+
+        // Mouse Interactivity
+        window.addEventListener('mousemove', (e) => {
+            if(engineState !== 'warping') {
+                const mouseX = (e.clientX - w/2) / 50;
+                const mouseY = (e.clientY - h/2) / 50;
+                gsap.to(ctx, { canvasTranslateX: mouseX, canvasTranslateY: mouseY, duration: 0.5 });
+            }
+        });
+
+    </script>
+</body>
+</html>
